@@ -681,5 +681,38 @@
     "what_went_wrong": "An editing form reads each stored value into a box and writes it back on save; four kinds of value change on that trip. An absent true-or-false state comes back as a definite false; an existing one survives untouched. A multi-part value is joined into one line for editing and split apart again: a joining character or line break inside a part yields extra parts, a non-text part becomes text, and an empty multi-part or blank optional value is dropped rather than kept empty. A value in a shape with no matching box here is printed and resaved as a meaningless placeholder word. Each replaces the whole extra-fields set at once instead of folding in one change, and the check passes all three as well-formed. A value marking a moment in time, stored as a bare number, instead fails loudly: sent back as digits, rejected by that check, the whole save turns back, the edit included, naming a value the operator never opened, on every retry.",
     "why_it_matters": "None of this touches today's four kinds of record: every value in play is a number, a line of text, or one fixed pick, none with a stored default, so these modes have nothing to touch yet. Adding the first true-or-false, time-stamped, or multi-part definition turns it all on for every save on every record of that kind, whatever field was meant. It was reasoned out from how the round trip and its check are built, not watched happening. Three of the four leave nothing to notice: the screen shows exactly what it just saved; only an earlier copy would show the difference. Serious.",
     "resolution": "No direction has been picked; the matter stays open, assigned but undated. The record's own proposal is a matched translation step for every value kind the system defines, and, where no box exists, leaving the value untouched rather than overwritten. Rejected: no alternative has been weighed, since none has been put forward."
+  },
+  {
+    "case": "C-027",
+    "title": "The fix for a page with no exit was a link that looks like a caption",
+    "surface": "checkout",
+    "severity": 3,
+    "preventive": false,
+    "status": "fixed",
+    "observed": "2026-11",
+    "method": "self-test",
+    "backfilled": false,
+    "heuristics": [
+      "nielsen-3",
+      "nielsen-4",
+      "nielsen-6"
+    ],
+    "tags": [
+      "layout",
+      "controls-and-state",
+      "method"
+    ],
+    "lessons": [],
+    "evidence_kinds": [
+      "path",
+      "commit",
+      "measurement",
+      "quote"
+    ],
+    "observation_digest": "sha256:78887860d063cd1f3adbcdc1e207688ec00b0b62b0bec79951789e356adff83b",
+    "goal": "A shopper on the payment step of a small online store changes their mind and wants to return to browsing. That step hides the site's usual menu on purpose, which leaves one text link as the sole labelled route out.",
+    "what_went_wrong": "The link was a repair, added after the step went live with no labelled exit at all. It cleared every mechanical test: it shows in each state of the step, a keyboard reaches it, it is 44px tall, and its colour contrast is 11.82:1. The first person to review the repaired page still found it close to invisible and turned the repair down. The page's own numbers suggest why. The link's type is 14px, the size used for fine print, and it sits right above a 32px heading. Nothing is drawn around or under it, neither border nor fill nor underline, while the two buttons in view each carry an outline. It shares its small capital lettering with seven non-interactive headings and labels, and its colour with two price figures that are not links. It also sits in the content area, 38px under the header, while the menu it stands in for lived at the header's far end, which is now a 928px empty stretch.",
+    "why_it_matters": "Every buyer passes through this step, and anyone who wants to leave has to spot one caption-sized link. Nothing is lost if they miss it, because the cart is kept and the browser's own back control still works, but the page then reads as a dead end, the very complaint the repair was meant to close. It stays that way on each visit until the link is made prominent. Moderate.",
+    "resolution": "Fixed by moving the way out into the header. It is now an outlined control 44px tall beside the cart button, where the menu sits on other pages. Below 640px it becomes a full-width second row. The type stayed at 14px: position and outline changed, not size. The link sits in the markup twice, one copy shown per layout, so keyboard order matches what is seen. The first reviewer accepted it, but knew where to look; a test with someone who was not shown it is still owed. Rejected: leaving the link as built; enlarging it in place; re-ordering one element between layouts, which splits keyboard order from visual order."
   }
 ]

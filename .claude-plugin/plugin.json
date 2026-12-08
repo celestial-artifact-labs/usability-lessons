@@ -1,9 +1,20 @@
 {
   "name": "usability-lessons",
+  "displayName": "Usability Lessons",
   "description": "Check a design or change against a public set of usability lessons and cases.",
   "author": {
     "name": "Celestial Artifact Labs"
   },
+  "homepage": "https://github.com/celestial-artifact-labs/usability-lessons",
+  "repository": "https://github.com/celestial-artifact-labs/usability-lessons",
   "license": "CC0-1.0",
-  "version": "2026.11.4"
+  "keywords": [
+    "usability",
+    "ux",
+    "lessons",
+    "design-review"
+  ],
+  "documentationUrl": "https://github.com/celestial-artifact-labs/usability-lessons#using-the-claude-code-plugin",
+  "supportUrl": "https://github.com/celestial-artifact-labs/usability-lessons/issues",
+  "version": "2026.11.5"
 }

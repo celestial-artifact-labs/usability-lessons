@@ -3,13 +3,13 @@
   "version": "2026.11.06",
   "generated": "2026-11-06",
   "counts": {
-    "findings": 23,
+    "findings": 24,
     "lessons": 17,
     "by_surface": {
       "operator-console": 4,
       "landing": 2,
       "storefront": 2,
-      "checkout": 1,
+      "checkout": 2,
       "catalog": 1,
       "game": 3,
       "portfolio": 2,
@@ -22,7 +22,7 @@
     "by_severity": {
       "1": 4,
       "2": 8,
-      "3": 5,
+      "3": 6,
       "4": 2
     }
   }
