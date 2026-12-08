@@ -4,7 +4,7 @@ Usability lessons learned across products, published in project-free form: the r
 
 ![How a usability lesson is made. Five stations, left to right: a ship runs aground (someone is failed by a surface); the failure is written in a logbook, once, with evidence; it is distilled into one rule on a chart; the rule is published to a lighthouse (a plugin); the next ship is warned before it nears the rock. Below, the four skills: usability-init, usability-lessons, log-usability-finding and usability-setup.](assets/how-a-usability-lesson-is-made.png)
 
-The picture shows the whole path, including the private ledger these lessons come from. Of the four skills it names, the plugin in this repository ships one, `usability-lessons`; the other three belong to the private ledger's own plugin.
+The picture shows the whole path, including the private ledger these lessons come from. Of the four skills it names, the plugin in this repository ships one. You run it as `/usability-lessons:usability-check`; the picture labels it with an older name, `usability-lessons`. The other three belong to the private ledger's own plugin.
 
 ## What this repository is
 
@@ -45,11 +45,52 @@ Use it by typing these inside Claude Code:
 ```text
 /usability-lessons:usability-check
 /usability-lessons:usability-check checkout
+/usability-lessons:usability-check agent-response
 ```
 
-With no argument it prints all lessons. With a surface, such as `checkout`, `auth` or `agent-response`, it prints the lessons for that surface and its open cases of severity 1 or 2. Claude may also run it on its own before it changes something a person has to read or act on.
+- `/usability-lessons:usability-check` prints every lesson, as in [lessons.md](lessons.md).
+- `/usability-lessons:usability-check checkout` prints the lessons that touch the checkout surface, each with how to check it, and that surface's open cases of severity 1 or 2.
+- `/usability-lessons:usability-check agent-response` does the same for the surface of an agent's own written answers, such as a summary that ends a turn.
 
-Update it by hand, because auto-update is off by default for third-party marketplaces. Each release carries a new plugin version. Refreshing the marketplace listing does not by itself update the installed plugin, so it takes three steps: refresh the listing, update the plugin, then restart Claude Code.
+You can also ask in plain words, for example: "What usability lessons apply before I change the checkout screen?" Claude runs the skill and gives you the same briefing as the `checkout` command above.
+
+A surface is anything a person reads or acts on. The known surfaces are `operator-console`, `landing`, `storefront`, `checkout`, `catalog`, `game`, `portfolio`, `payment-result`, `auth`, `admin`, `product-detail` and `agent-response`.
+
+### When Claude runs it by itself
+
+Claude may run the skill on its own, without you typing the command, in two cases:
+
+- Before it changes something a person has to read or act on, such as a component, a stylesheet or a screen.
+- Before it writes an answer whose clarity is the deliverable, such as a summary that ends a turn or a proposal you have to act on. It uses the `agent-response` surface for this.
+
+To stop that, disable or uninstall the plugin. From a shell:
+
+```bash
+claude plugin disable usability-lessons@celestial-public
+claude plugin uninstall usability-lessons@celestial-public
+```
+
+Disabling keeps the plugin installed but switched off; uninstalling removes it. Use one of them, not both. You can also manage it from `/plugin` inside Claude Code.
+
+The plugin has one skill, no hooks and no server. It only reads the data files that ship with it. It writes nothing, downloads nothing and makes no network calls.
+
+The plugin pre-approves reading in three folders, so Claude Code does not ask once per file:
+
+- `~/.claude/plugins/cache/celestial-public/usability-lessons/`, where Claude Code puts a copy installed from this marketplace, `celestial-public`. This one has been tried on a real install.
+- `~/.claude/plugins/cache/anthropic-plugin-directory/usability-lessons/`, for a copy installed from the Anthropic plugin directory.
+- This plugin's own synced folder under `~/.claude/plugins/synced/`, where claude.ai puts a synced copy. The folder is named usability-lessons, or usability-lessons followed by a tilde and a number (Claude Code adds the tilde and number to synced folder names). Only a folder with one of those two forms of the name is covered, not other plugins' folders in `~/.claude/plugins/synced/`.
+
+The last two are there for other install routes and have not yet been tried on a real install, so do not count on them.
+
+Nothing else is pre-approved. If your copy lives anywhere else, such as a custom configuration folder or `--plugin-dir`, or your organization allows only its own managed permission rules, Claude Code may still ask before each read. Nothing else is ever opened.
+
+### Keeping it up to date
+
+Newer lessons come with each plugin release, and each release carries a new plugin version. For a marketplace like `celestial-public` that is not run by Anthropic, auto-update is off by default. There are four ways to get new lessons.
+
+**Turn on auto-update once.** In Claude Code run `/plugin`, open the Marketplaces tab, select `celestial-public` and turn auto-update on. Claude Code then updates plugins from it in the background during a session. The new version loads after `/reload-plugins` or at your next start.
+
+**Update by hand.** Refreshing the marketplace listing does not by itself update the installed plugin, so it takes three steps: refresh the listing, update the plugin, then restart Claude Code or run `/reload-plugins`.
 
 Inside Claude Code, type this to refresh the listing:
 
@@ -57,7 +98,7 @@ Inside Claude Code, type this to refresh the listing:
 /plugin marketplace update celestial-public
 ```
 
-Then open `/plugin` and update `usability-lessons` from the installed plugins there. Then restart Claude Code.
+Then open `/plugin`, go to the Installed tab and choose Update now for `usability-lessons`. Then restart Claude Code or run `/reload-plugins`.
 
 From a shell, refresh the listing:
 
@@ -71,11 +112,18 @@ Then update the plugin:
 claude plugin update usability-lessons@celestial-public
 ```
 
-Then restart Claude Code.
+Then restart Claude Code or run `/reload-plugins`.
 
-The plugin only reads the data files in this repository. It writes nothing, has no hooks and sends nothing anywhere.
+**Sync it from claude.ai.** On claude.ai you can add a marketplace from github.com and turn on "Sync automatically". The plugin then reaches Claude Code at its next start, but only in sessions signed in with a claude.ai account. If the same plugin is both installed from the marketplace in Claude Code and synced from claude.ai, the installed copy wins and the synced copy is not loaded, so keep one of the two.
 
-The plugin pre-approves reading its own installed folder, `~/.claude/plugins/cache/celestial-public/usability-lessons/`, so Claude Code does not ask once per file, and it pre-approves nothing else. If Claude Code keeps its files somewhere else, or your organization allows only its own managed permission rules, it may still ask before reading the plugin's own installed copies of these data files.
+**Read the released lessons from any project.** You can ask Claude to read the current lessons online, for example: "Read https://github.com/celestial-artifact-labs/usability-lessons/blob/main/lessons.md and check my change against it." Claude reads web pages through a summary, so this is a check, not an exact copy. The plugin itself never fetches anything; the web read is a request you make to Claude.
+
+### If something goes wrong
+
+- **The skill prints `usability lessons unavailable: <file> could not be read. Update the plugin and try again.`** One of the plugin's data files is missing or unreadable. The line is followed by two more lines, one pointing to "Keeping it up to date" and one giving the address of the released lessons, and nothing else is printed. Update the plugin as described in [Keeping it up to date](#keeping-it-up-to-date), then restart Claude Code.
+- **The skill prints `<value> is not a known surface.`** The word you typed is not one of the known surfaces. The line is followed by the list of known surfaces; use one of those names.
+- **Claude Code asks before each file read.** See the pre-approval paragraph above: your copy is not in one of the folders the pre-approval covers, or a managed permission policy applies. Approving the reads is safe; the skill opens only the plugin's own files.
+- **You want newer lessons.** See [Keeping it up to date](#keeping-it-up-to-date).
 
 ## Files
 
@@ -87,10 +135,11 @@ The plugin pre-approves reading its own installed folder, `~/.claude/plugins/cac
 | [manifest.json](manifest.json) | When the snapshot was generated, and how many cases and lessons it holds. |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each release, by lesson id. |
 | [LICENSE](LICENSE) | CC0 1.0 Universal. |
-| `assets/` | The picture at the top of this page: the image, its editable SVG source and the notes it was drawn from. |
+| [SECURITY.md](SECURITY.md) | How to report a security problem privately. |
+| [assets](assets) | The picture at the top of this page: the image, its editable SVG source and the notes it was drawn from. |
 | `.claude-plugin/` and `skills/` | The Claude Code plugin and its marketplace listing, written by the release tooling. See the section above. |
 
-`lessons.md`, `lessons.json`, `findings.json`, `manifest.json`, `CHANGELOG.md`, `.claude-plugin/` and `skills/` are generated by the release tooling and are never edited by hand here. Each release overwrites `.claude-plugin/` and `skills/`, so a hand edit to either would be lost. This README and `LICENSE` are maintained by hand.
+`lessons.md`, `lessons.json`, `findings.json`, `manifest.json`, `CHANGELOG.md`, `.claude-plugin/` and `skills/` are generated by the release tooling and are never edited by hand here. Each release overwrites `.claude-plugin/` and `skills/`, so a hand edit to either would be lost. This README, `LICENSE` and `SECURITY.md` are maintained by hand.
 
 ## Versions and the changelog
 
@@ -226,7 +275,12 @@ An accessibility case takes the severity of the experience it causes, not the se
 
 ## Ownership
 
-Maintained under the [celestial-artifact-labs](https://github.com/celestial-artifact-labs) GitHub organization. To report an error in a lesson or a case, or to ask a question about the data, [open an issue](https://github.com/celestial-artifact-labs/usability-lessons/issues).
+Maintained under the [celestial-artifact-labs](https://github.com/celestial-artifact-labs) GitHub organization.
+
+## Support and security
+
+- **Questions, data errors and problems using the plugin:** [open an issue](https://github.com/celestial-artifact-labs/usability-lessons/issues).
+- **Security problems:** do not open a public issue. Report them privately through this repository's Security tab ("Report a vulnerability"), or go straight to the [private report form](https://github.com/celestial-artifact-labs/usability-lessons/security/advisories/new). See [SECURITY.md](SECURITY.md).
 
 ## License
 
