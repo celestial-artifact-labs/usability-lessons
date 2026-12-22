@@ -39,10 +39,10 @@
   5. is recorded as / is distilled into / is published to / warns
   6. Someone is failed by a surface. / Written down once, with evidence. / One reusable rule, marked once. / Carried into the next work. / Warned before it nears the rock.
   7. FINDINGS/ / LESSONS/ / A PLUGIN
-  8. /log-usability-finding / The keeper rates and distils. / Its guard warns on its own. / /usability-lessons
+  8. /log-usability-finding / The keeper rates and distils. / Its guard warns on its own. / /usability-check
   9. THE CREW'S CALLS · THE FOUR SKILLS YOU TYPE / ★ ALSO IN THE PUBLIC PLUGIN
   10. /usability-init: Hoists your colours. Once per repo: declares it to the ledger.
-  11. /usability-lessons ★: Reads the chart before you sail. Before work: the lessons for one surface.
+  11. /usability-check ★: Reads the chart before you sail. Before work: the lessons for one surface.
   12. /log-usability-finding: Writes the grounding in the logbook. After a failure: evidence and a lesson.
   13. /usability-setup: Pins the chart's address aboard. Optional: points your docs at the ledger.
   14. The point: no one runs aground twice in the same place.

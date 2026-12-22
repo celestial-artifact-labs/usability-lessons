@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="poster-title poster-desc" viewBox="0 0 1600 880" width="1600" height="880">
   <title id="poster-title">How a usability lesson is made: every grounding is charted once, so the next vessel sails clear</title>
-  <desc id="poster-desc">Five stations left to right. The Grounding: a ship strikes a rock, someone is failed by a surface. The Logbook: it is written down once with evidence, by the skill log-usability-finding. The Chart: the keeper rates it and distils one reusable rule. The Lighthouse: the rule is published as a plugin whose guard warns on its own. The Next Vessel: warned before it nears the rock, and able to ask first with the skill usability-lessons. Below, the four skills a crew calls: usability-init declares a repository, usability-lessons reads the lessons for a surface, log-usability-finding records a failure, and usability-setup points a repository's docs at the ledger. Only usability-lessons ships in the public plugin.</desc>
+  <desc id="poster-desc">Five stations left to right. The Grounding: a ship strikes a rock, someone is failed by a surface. The Logbook: it is written down once with evidence, by the skill log-usability-finding. The Chart: the keeper rates it and distils one reusable rule. The Lighthouse: the rule is published as a plugin whose guard warns on its own. The Next Vessel: warned before it nears the rock, and able to ask first with the skill usability-check. Below, the four skills a crew calls: usability-init declares a repository, usability-check reads the lessons for a surface, log-usability-finding records a failure, and usability-setup points a repository's docs at the ledger. Only usability-check ships in the public plugin.</desc>
   <defs>
     <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#15D8B3" stop-opacity="0.5"/>
@@ -282,7 +282,7 @@
     <g><rect x="390" y="592" width="236" height="30" rx="15" fill="#263091" stroke="#15D8B3" stroke-width="1.2"/><g transform="translate(406 611)"><line x1="0" y1="-14" x2="0" y2="6" stroke="#E8F2FB" stroke-width="1.8" stroke-linecap="round"/><path d="M1,-14 L19,-9 L1,-4 Z" fill="#15D8B3"/></g><text x="430" y="612" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14px" fill="#E8F2FB">/log-usability-finding</text></g>
     <g><rect x="700" y="592" width="236" height="30" rx="15" fill="#263091" stroke="#15D8B3" stroke-width="1.2"/><text x="716" y="612" font-family="Lora,Georgia,serif" font-style="italic" font-size="14px" fill="#E8F2FB">The keeper rates and distils.</text></g>
     <g><rect x="1010" y="592" width="236" height="30" rx="15" fill="#263091" stroke="#15D8B3" stroke-width="1.2"/><text x="1026" y="612" font-family="Lora,Georgia,serif" font-style="italic" font-size="14px" fill="#E8F2FB">Its guard warns on its own.</text></g>
-    <g><rect x="1312" y="592" width="208" height="30" rx="15" fill="#263091" stroke="#15D8B3" stroke-width="1.2"/><g transform="translate(1328 611)"><line x1="0" y1="-14" x2="0" y2="6" stroke="#E8F2FB" stroke-width="1.8" stroke-linecap="round"/><path d="M1,-14 L19,-9 L1,-4 Z" fill="#15D8B3"/></g><text x="1352" y="612" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14px" fill="#E8F2FB">/usability-lessons</text></g>
+    <g><rect x="1312" y="592" width="208" height="30" rx="15" fill="#263091" stroke="#15D8B3" stroke-width="1.2"/><g transform="translate(1328 611)"><line x1="0" y1="-14" x2="0" y2="6" stroke="#E8F2FB" stroke-width="1.8" stroke-linecap="round"/><path d="M1,-14 L19,-9 L1,-4 Z" fill="#15D8B3"/></g><text x="1352" y="612" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14px" fill="#E8F2FB">/usability-check</text></g>
   </g>
 
   <line x1="80" y1="652" x2="1520" y2="652" stroke="#49A4BB" stroke-width="1"/>
@@ -296,7 +296,7 @@
       <text x="0" y="772" font-family="Lora,Georgia,serif" font-size="13px" font-style="italic" fill="#E8F2FB" opacity="0.75">Once per repo: declares it to the ledger.</text>
     </g>
     <g id="skill-2" transform="translate(440 0)">
-      <g transform="translate(4 722)"><line x1="0" y1="-14" x2="0" y2="6" stroke="#E8F2FB" stroke-width="1.8" stroke-linecap="round"/><path d="M1,-14 L19,-9 L1,-4 Z" fill="#15D8B3"/></g><text x="30" y="724" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16px" fill="#E8F2FB">/usability-lessons <tspan fill="#15D8B3">★</tspan></text>
+      <g transform="translate(4 722)"><line x1="0" y1="-14" x2="0" y2="6" stroke="#E8F2FB" stroke-width="1.8" stroke-linecap="round"/><path d="M1,-14 L19,-9 L1,-4 Z" fill="#15D8B3"/></g><text x="30" y="724" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="16px" fill="#E8F2FB">/usability-check <tspan fill="#15D8B3">★</tspan></text>
       <text x="0" y="750" font-family="Lora,Georgia,serif" font-size="15px" fill="#E8F2FB">Reads the chart before you sail.</text>
       <text x="0" y="772" font-family="Lora,Georgia,serif" font-size="13px" font-style="italic" fill="#E8F2FB" opacity="0.75">Before work: the lessons for one surface.</text>
     </g>
