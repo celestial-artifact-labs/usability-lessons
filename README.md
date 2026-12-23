@@ -2,9 +2,9 @@
 
 Usability lessons learned across products, published in project-free form: the rule, why it holds, how to check it.
 
-![How a usability lesson is made. Five stations, left to right: a ship runs aground (someone is failed by a surface); the failure is written in a logbook, once, with evidence; it is distilled into one rule on a chart; the rule is published to a lighthouse (a plugin); the next ship is warned before it nears the rock. Below, the four skills: usability-init, usability-check, log-usability-finding and usability-setup.](assets/how-a-usability-lesson-is-made.svg)
+![How a usability lesson is made: a failure is recorded once with evidence, distilled into one rule, and published as a warning to the next person before they hit the same problem.](assets/how-a-usability-lesson-is-made.svg)
 
-The picture shows the whole path, including the private ledger these lessons come from. Of the four skills it names, the plugin in this repository ships one. You run it as `/usability-lessons:usability-check`. The other three belong to the private ledger's own plugin.
+The picture of how a lesson is made includes the private ledger these lessons come from, and it names four skills. The plugin in this repository ships one of them, which you run as `/usability-lessons:usability-check`. The other three belong to the private ledger's own plugin.
 
 ## What this repository is
 
