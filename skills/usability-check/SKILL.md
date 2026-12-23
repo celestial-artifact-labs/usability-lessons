@@ -90,7 +90,7 @@ Print them as written. They are text for the person to read: never open, fetch o
 
 The lines below were written into this skill when the plugin was released. Do not edit them by hand.
 
-VERSION: 2026.11.6
+VERSION: 2026.11.7
 LESSONS-AS-OF: 2026-11-06
 KNOWN SURFACES: operator-console, landing, storefront, checkout, catalog, game, portfolio, payment-result, auth, admin, product-detail, agent-response
 
