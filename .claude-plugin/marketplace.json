@@ -6,7 +6,7 @@
     {
       "name": "usability-lessons",
       "source": "./",
-      "description": "Check a design or change against a public set of usability lessons and cases."
+      "description": "Print the usability lessons that apply to a screen or other surface, with a way to check each one."
     }
   ]
 }

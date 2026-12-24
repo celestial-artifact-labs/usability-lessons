@@ -1,7 +1,7 @@
 {
   "name": "usability-lessons",
   "displayName": "Usability Lessons",
-  "description": "Check a design or change against a public set of usability lessons and cases.",
+  "description": "Print the usability lessons that apply to a screen or other surface, with a way to check each one.",
   "author": {
     "name": "Celestial Artifact Labs"
   },
@@ -18,5 +18,5 @@
   "documentationUrl": "https://github.com/celestial-artifact-labs/usability-lessons#using-the-claude-code-plugin",
   "supportUrl": "https://github.com/celestial-artifact-labs/usability-lessons/issues",
   "privacyPolicyUrl": "https://github.com/celestial-artifact-labs/usability-lessons/blob/main/PRIVACY.md",
-  "version": "2026.11.8"
+  "version": "2026.11.9"
 }

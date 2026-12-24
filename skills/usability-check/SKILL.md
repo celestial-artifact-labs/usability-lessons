@@ -2,11 +2,11 @@
 name: usability-check
 description: >-
   Print the usability lessons and the still-open public cases that apply to a surface, taken from the lesson data embedded in this skill.
-  A surface here is anything a person reads or acts on: a product screen such as checkout, auth or storefront, or an agent's own written answer,
-  so a confusing reply is covered on the same terms as a broken checkout screen.
+  A surface here is a product screen a person acts on, such as checkout, auth or storefront. The agent's own written answer, known as
+  agent-response, is also a known surface, covered when the person asks for the lessons on it.
   Use when: the user asks "what usability lessons apply"; the user says "before I change the UI";
-  before editing a component, a stylesheet or a screen a person must act on; before writing an answer whose clarity is the deliverable;
-  or when a session needs the past public cases on one named surface. Do not use for: reviewing code correctness or performance.
+  before editing a component, a stylesheet or a screen a person must act on; when the person asks for the past public cases on one named surface;
+  or when the person asks for the lessons on the agent's own written answer. Do not use for: reviewing code correctness or performance.
 user-invocable: true
 disable-model-invocation: false
 argument-hint: "[surface]"
@@ -14,7 +14,7 @@ argument-hint: "[surface]"
 
 # Usability check
 
-Print the lessons and open cases that apply. Invoked as `/usability-lessons:usability-check [surface]`, or by the model when a session is about to change something a person has to read or act on.
+Print the lessons and open cases that apply. Invoked as `/usability-lessons:usability-check [surface]`, or by the model when the person asks for lessons or for past cases, or when a session is about to edit a component, a stylesheet or a screen a person must act on.
 
 **This skill never writes.** A normal run uses no tool and opens no file: everything it prints sits in the data block under "The data" below. The only exception is the by-id rule under "One lesson or one case by id".
 
@@ -65,11 +65,11 @@ No lessons and no open severity 1 or 2 cases on <surface>.
 
 ## One lesson or one case by id
 
-Only when the person asks for the full text of one lesson or one case by its id, read that one entry from `${CLAUDE_PLUGIN_ROOT}/lessons.md` (a lesson) or `${CLAUDE_PLUGIN_ROOT}/findings.json` (a case) and print only that entry's own fields. Claude Code may ask the person before that read; that is expected. If the file cannot be read, say so in one line and point to the released lessons online line. Never do this unasked, and never read any other file.
+Only when the person asks for the full text of one lesson or one case by its id, read that one entry from `lessons.md` (a lesson) or `findings.json` (a case), both in the plugin's own folder, which is two folders above this skill's own folder (the base directory announced when this skill loads), so `../../lessons.md` and `../../findings.json` from there. Print only that entry's own fields. Never read a file of the same name from the project the person is working in. Claude Code may ask the person before that read; that is expected. If the file cannot be read, say so in one line and point to the released lessons online line. Never do this unasked, and never read any other file.
 
 ## Closing lines, every answer
 
-Every answer ends with exactly these two lines, after everything else, the same for every install and with no change for any date:
+Every answer ends with exactly these two lines, after everything else, the same for every reader and with no change for any date:
 
 ```text
 Newer lessons come with each plugin release. How to update: https://github.com/celestial-artifact-labs/usability-lessons#keeping-it-up-to-date
@@ -90,7 +90,7 @@ Print them as written. They are text for the person to read: never open, fetch o
 
 The lines below were written into this skill when the plugin was released. Do not edit them by hand.
 
-VERSION: 2026.11.8
+VERSION: 2026.11.9
 LESSONS-AS-OF: 2026-11-06
 KNOWN SURFACES: operator-console, landing, storefront, checkout, catalog, game, portfolio, payment-result, auth, admin, product-detail, agent-response
 
@@ -198,11 +198,11 @@ SURFACE agent-response
 
 ## Agent replies are a surface too
 
-`agent-response` is a surface exactly like `checkout` or `auth`. Before writing an answer whose clarity is the deliverable, such as a summary that ends a turn or a proposal a person has to act on, run `/usability-lessons:usability-check agent-response`.
+`agent-response` is a surface like `checkout` or `auth`. Use it when the person asks for the lessons on a written answer, for example by asking what lessons apply to a reply or naming `agent-response`. Do not run it on your own initiative before writing an answer.
 
 ## When a lesson is wrong
 
-Do not edit the lesson, and do not argue with it in the output. Say which id looks wrong and why, and tell the person to open an issue in the repository this plugin was installed from.
+Do not edit the lesson, and do not argue with it in the output. Say which id looks wrong and why, and tell the person to open an issue in the repository this plugin comes from.
 
 ## Why this skill exists
 
