@@ -4,7 +4,7 @@ Usability lessons learned across products, published in project-free form: the r
 
 ![How a usability lesson is made: a failure is recorded once with evidence, distilled into one rule, and published as a warning to the next person before they hit the same problem.](assets/how-a-usability-lesson-is-made.svg)
 
-The picture of how a lesson is made includes the private ledger these lessons come from, and it names four skills. The plugin in this repository ships one of them, which you run as `/usability-lessons:usability-check`. The other three belong to the private ledger's own plugin.
+The picture of how a lesson is made shows the private ledger these lessons come from. It also shows a warning guard and three other skills. The guard and those three skills belong to the private ledger's own plugin and are not part of this plugin. The plugin in this repository ships one skill, which you run as `/usability-lessons:usability-check`.
 
 ## What this repository is
 
@@ -24,23 +24,11 @@ Releases are published as dated snapshots; see [CHANGELOG.md](CHANGELOG.md) for 
 
 ## Using the Claude Code plugin
 
-The same repository is also a Claude Code plugin marketplace, `celestial-public`, with one plugin, `usability-lessons`. The plugin prints these lessons, and the still-open serious public cases for a surface, so you can read them before you change an interface. It is optional: the data files work without it.
+This repository is also a plugin marketplace for Claude Code, named `celestial-public`, with one plugin, `usability-lessons`. The plugin prints these lessons, and the still-open serious public cases for a surface, so you can read them before you change an interface. It is optional: the data files work without it.
 
-Install it by typing these two commands inside Claude Code. They are slash commands, not shell commands:
+You can add the plugin from Claude's plugin directory once it is listed there. You can also add this repository to Claude Code as a plugin marketplace, using its address, `celestial-artifact-labs/usability-lessons`, then add `usability-lessons` from it. [Claude Code's plugin guide](https://code.claude.com/docs/en/discover-plugins) explains each step.
 
-```text
-/plugin marketplace add celestial-artifact-labs/usability-lessons
-/plugin install usability-lessons@celestial-public
-```
-
-The same two steps from a shell:
-
-```bash
-claude plugin marketplace add celestial-artifact-labs/usability-lessons
-claude plugin install usability-lessons@celestial-public
-```
-
-Use it by typing these inside Claude Code:
+Use it by typing these in Claude Code:
 
 ```text
 /usability-lessons:usability-check
@@ -52,25 +40,15 @@ Use it by typing these inside Claude Code:
 - `/usability-lessons:usability-check checkout` prints the lessons that touch the checkout surface, each with how to check it, then the lessons that apply everywhere, then that surface's open cases of severity 1 or 2.
 - `/usability-lessons:usability-check agent-response` does the same for the surface of an agent's own written answers, such as a summary that ends a turn.
 
-You can also ask in plain words, for example: "What usability lessons apply before I change the checkout screen?" Claude runs the skill and gives you the same briefing as the `checkout` command above.
+You can also ask in plain words, for example: "What usability lessons apply before I change the checkout screen?" Claude runs the skill and gives you the same briefing as the `checkout` example above.
 
 A surface is anything a person reads or acts on. The known surfaces are `operator-console`, `landing`, `storefront`, `checkout`, `catalog`, `game`, `portfolio`, `payment-result`, `auth`, `admin`, `product-detail` and `agent-response`.
 
 ### When Claude runs it by itself
 
-Claude may run the skill on its own, without you typing the command, in two cases:
+In an up-to-date copy, Claude may run the skill on its own, without you typing the command, in one case: before it changes a component, a stylesheet or a screen a person has to act on. Versions up to 2026.11.8 may also run it before writing an answer. The `agent-response` surface is used when you ask for it, as in the third example above.
 
-- Before it changes something a person has to read or act on, such as a component, a stylesheet or a screen.
-- Before it writes an answer whose clarity is the deliverable, such as a summary that ends a turn or a proposal you have to act on. It uses the `agent-response` surface for this.
-
-To stop that, disable or uninstall the plugin. From a shell:
-
-```bash
-claude plugin disable usability-lessons@celestial-public
-claude plugin uninstall usability-lessons@celestial-public
-```
-
-Disabling keeps the plugin installed but switched off; uninstalling removes it. Use one of them, not both. You can also manage it from `/plugin` inside Claude Code.
+To stop the automatic run, turn the plugin off, or remove it, in the plugin screen of Claude Code. Turning it off keeps your copy but switches it off; removing it takes the copy away. Use one of them, not both. [Claude Code's plugin guide](https://code.claude.com/docs/en/discover-plugins) shows how to open the plugin screen.
 
 The plugin has one skill, no hooks and no server. It needs no permission. In an up-to-date copy the lessons are written into the skill when the plugin is released, so a normal run opens no file and uses no tool. It writes nothing, runs nothing and makes no network calls. Versions up to 2026.11.5 are different: they read their data files on every run (see "If something goes wrong" below). No version collects data; see [PRIVACY.md](PRIVACY.md).
 
@@ -78,37 +56,11 @@ In an up-to-date copy there is one exception. If you ask for the full text of on
 
 ### Keeping it up to date
 
-Newer lessons come with each plugin release, and each release carries a new plugin version. For a marketplace like `celestial-public` that is not run by Anthropic, auto-update is off by default. There are four ways to get new lessons.
+Newer lessons come with each release, and each release carries a new plugin version. A copy from Claude's plugin directory gets the new version through the directory. A copy added from this repository's own marketplace, `celestial-public`, is updated from the plugin screen in Claude Code, either by hand or automatically. Automatic updates are off by default for a marketplace that Anthropic does not run, so you may need to switch them on for `celestial-public` there. [The guide](https://code.claude.com/docs/en/discover-plugins) covers adding a marketplace, updating plugins and removing them.
 
-**Turn on auto-update once.** In Claude Code run `/plugin`, open the Marketplaces tab, select `celestial-public` and turn auto-update on. Claude Code then updates plugins from it in the background during a session. The new version loads after `/reload-plugins` or at your next start.
+Keep only one copy. If you added the plugin both from Claude's directory and from `celestial-public`, turn one of them off or remove it. Otherwise an older copy may be the one that Claude Code uses.
 
-**Update by hand.** Refreshing the marketplace listing does not by itself update the installed plugin, so it takes three steps: refresh the listing, update the plugin, then restart Claude Code or run `/reload-plugins`.
-
-Inside Claude Code, type this to refresh the listing:
-
-```text
-/plugin marketplace update celestial-public
-```
-
-Then open `/plugin`, go to the Installed tab and choose Update now for `usability-lessons`. Then restart Claude Code or run `/reload-plugins`.
-
-From a shell, refresh the listing:
-
-```bash
-claude plugin marketplace update celestial-public
-```
-
-Then update the plugin:
-
-```bash
-claude plugin update usability-lessons@celestial-public
-```
-
-Then restart Claude Code or run `/reload-plugins`.
-
-**Sync it from claude.ai.** On claude.ai you can add a marketplace from github.com and turn on "Sync automatically". The plugin then reaches Claude Code at its next start, but only in sessions signed in with a claude.ai account. If the same plugin is both installed from the marketplace in Claude Code and synced from claude.ai, the installed copy wins and the synced copy is not loaded, so keep one of the two.
-
-**Read the released lessons from any project.** You can ask Claude to read the current lessons online, for example: "Read https://github.com/celestial-artifact-labs/usability-lessons/blob/main/lessons.md and check my change against it." Claude reads web pages through a summary, so this is a check, not an exact copy. The plugin itself never fetches anything; the web read is a request you make to Claude.
+The released lessons are also online: [lessons.md on GitHub](https://github.com/celestial-artifact-labs/usability-lessons/blob/main/lessons.md).
 
 ### If something goes wrong
 
@@ -155,11 +107,7 @@ Each line reads `L-NNN: title`, and a section with nothing in it is left out. An
 
 People read [lessons.md](lessons.md). To see the cases behind a lesson, take the `C-NNN` ids on its `cases:` line and look them up in `findings.json`, where each row carries its id in `case`.
 
-Tools should fetch the JSON files from a tag, not from the default branch, so the data cannot change underneath them. In a clone, `git checkout lessons-vYYYY.MM.N` pins the whole working tree to one release. To fetch a single file, request it at the tag:
-
-```text
-https://raw.githubusercontent.com/celestial-artifact-labs/usability-lessons/lessons-vYYYY.MM.N/lessons.json
-```
+Tools should read the JSON files at a release tag, not from the default branch, so the data cannot change underneath them. Every release has a tag named `lessons-vYYYY.MM.N`.
 
 The files refer to each other by id:
 

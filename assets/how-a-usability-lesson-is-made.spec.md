@@ -54,4 +54,4 @@
 
 - Different wording for a skill: edit its `<g id="skill-N">` group in the SVG, or item 10 to 13 above.
 - Fewer labels: remove `<g id="zone-station-skills">` (the pills under the stations); the skills row still names all four.
-- Fonts: the file asks for Cormorant Garamond and Lora and falls back to Georgia where they are not installed, which is how the PNG was rendered.
+- Fonts: the file asks for Cormorant Garamond and Lora and falls back to Georgia where they are not available, which is how the PNG was rendered.

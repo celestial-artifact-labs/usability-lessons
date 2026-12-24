@@ -10,7 +10,7 @@ Never report a security problem in a public issue, a pull request or a discussio
 
 ## What counts
 
-Anything in a release that could harm a person who installs the plugin or uses the data. For example:
+Anything in a release that could harm a person who uses the plugin or its data. For example:
 
 - An instruction hidden in a data file, aimed at the AI assistant that reads it.
 - A file that should not have been published.
